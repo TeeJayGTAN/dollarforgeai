@@ -127,7 +127,7 @@ const LeadForm = ({ onSubmit, buttonText }: { onSubmit: () => void, buttonText: 
         </div>
         <h3 className="text-2xl font-display font-bold text-white">Access Secured!</h3>
         <p className="text-gray-300 leading-relaxed text-sm">
-          Check your inbox immediately for the private purchase link. <br />
+          Check your <span className="text-white font-bold">inbox</span> and <span className="text-white font-bold">WhatsApp</span> immediately for the private purchase link. <br />
           <span className="text-gold font-bold">Don't let the timer run out.</span>
         </p>
       </div>
@@ -158,6 +158,13 @@ const LeadForm = ({ onSubmit, buttonText }: { onSubmit: () => void, buttonText: 
         className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white placeholder:text-gray-500 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
       />
 
+      <input
+        type="text"
+        name="affiliate_code"
+        placeholder="Affiliate/Referral Code (Optional)"
+        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white placeholder:text-gray-500 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+      />
+
       {/* Hidden inputs expected by Formspark for better user experience */}
       <input type="hidden" name="_redirect" value={window.location.href} />
       <input type="hidden" name="_append" value="false" />
@@ -174,7 +181,7 @@ const LeadForm = ({ onSubmit, buttonText }: { onSubmit: () => void, buttonText: 
         <div className="absolute inset-0 w-1/2 h-full bg-linear-to-r from-transparent via-white/40 to-transparent -skew-x-12 animate-shine" />
       </button>
       <p className="text-center text-xs text-gray-400 mt-1">
-        Instantly receive the private purchase link via email.
+        Instantly receive the private purchase link via email and WhatsApp.
       </p>
     </form>
   );
@@ -494,7 +501,7 @@ export default function App() {
           <div className="space-y-6 relative before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-linear-to-b before:from-transparent before:via-white/10 before:to-transparent">
             {[
               { step: "1", text: "Enter your details above." },
-              { step: "2", text: "Check your email instantly." },
+              { step: "2", text: "Check your email and WhatsApp instantly." },
               { step: "3", text: "Click the private Selar purchase link." },
               { step: "4", text: "Complete payment before Friday 11:59PM." }
             ].map((item, i) => (
@@ -579,6 +586,55 @@ export default function App() {
         </div>
       </section>
 
+      {/* --- SECTION 8: EARN AS AN AFFILIATE --- */}
+      <section className="py-20 px-4 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gold/5 pointer-events-none"></div>
+        <div className="max-w-4xl mx-auto relative z-10 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/10 border border-gold/20 text-gold text-xs font-bold tracking-widest uppercase mb-6">
+              <Star className="w-3 h-3 fill-current" /> Partner With Us
+            </div>
+
+            <h2 className="text-3xl sm:text-5xl font-display font-black mb-6 uppercase tracking-tight text-white">
+              Get Paid While They Learn.<br className="hidden sm:block" />
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-gold to-yellow-200">Earn As An Affiliate.</span>
+            </h2>
+
+            <p className="text-lg text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+              Know other ambitious people trying to escape Naira-only income? Share the 14-Day AI Dollar Print and <span className="text-white font-bold">earn 50% commission (₦4,999)</span> for every successful enrollment you refer.
+            </p>
+
+            <div className="grid sm:grid-cols-3 gap-6 mb-12">
+              {[
+                { step: "1", title: "Apply", text: "Click the button below to message us on WhatsApp." },
+                { step: "2", title: "Get Your Code", text: "We'll set you up with your unique affiliate tracking code." },
+                { step: "3", title: "Get Paid", text: "Receive ₦4,999 straight to your bank account per sale." }
+              ].map((item, i) => (
+                <div key={i} className="bg-black/50 backdrop-blur-sm border border-white/10 p-6 rounded-2xl relative">
+                  <div className="absolute -top-4 -left-4 w-10 h-10 rounded-full bg-gold text-dark font-display font-black flex items-center justify-center text-lg">{item.step}</div>
+                  <h4 className="text-white font-bold mb-2 uppercase tracking-wide mt-2">{item.title}</h4>
+                  <p className="text-gray-400 text-sm">{item.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <a
+              href="https://wa.me/2348158388724?text=Hi%20DollarForgeAI%2C%20I%20am%20interested%20in%20becoming%20an%20affiliate%20for%20the%2014-Day%20AI%20Dollar%20Print.%20Can%20you%20set%20me%20up%3F"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-gold text-gold font-bold text-lg px-8 py-4 rounded-xl transition-all hover:bg-gold hover:text-dark uppercase tracking-wide group"
+            >
+              Apply To Be An Affiliate <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
       {/* --- FINAL CTA SECTION --- */}
       <section className="py-24 px-4 relative overflow-hidden">
         <div className="absolute inset-0 bg-linear-to-t from-gold/10 to-transparent pointer-events-none"></div>
@@ -641,7 +697,7 @@ export default function App() {
             </div>
             <h3 className="text-2xl font-display font-bold text-white mb-4">Details Received!</h3>
             <p className="text-gray-300 mb-6 text-lg leading-relaxed">
-              Check your email now for the private purchase link.
+              Check your email and WhatsApp now for the private purchase link.
               <br /><br />
               <span className="text-red-400 font-bold">Complete payment before the deadline.</span>
             </p>
