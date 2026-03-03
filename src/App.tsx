@@ -606,14 +606,14 @@ export default function App() {
             </h2>
 
             <p className="text-lg text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-              Know other ambitious people trying to escape Naira-only income? Share the 14-Day AI Dollar Print and <span className="text-white font-bold">earn 50% commission (₦4,999)</span> for every successful enrollment you refer.
+              Know other ambitious people trying to escape Naira-only income? Share the 14-Day AI Dollar Print and <span className="text-white font-bold">earn 40% commission (₦3,999)</span> for every successful enrollment you refer.
             </p>
 
             <div className="grid sm:grid-cols-3 gap-6 mb-12">
               {[
                 { step: "1", title: "Apply", text: "Click the button below to message us on WhatsApp." },
                 { step: "2", title: "Get Your Code", text: "We'll set you up with your unique affiliate tracking code." },
-                { step: "3", title: "Get Paid", text: "Receive ₦4,999 straight to your bank account per sale." }
+                { step: "3", title: "Get Paid", text: "Receive ₦3,999 straight to your bank account per sale." }
               ].map((item, i) => (
                 <div key={i} className="bg-black/50 backdrop-blur-sm border border-white/10 p-6 rounded-2xl relative">
                   <div className="absolute -top-4 -left-4 w-10 h-10 rounded-full bg-gold text-dark font-display font-black flex items-center justify-center text-lg">{item.step}</div>
