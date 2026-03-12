@@ -96,7 +96,7 @@ const LeadForm = ({ onSubmit, buttonText }: { onSubmit: () => void, buttonText: 
     const formId = import.meta.env.VITE_FORMSPARK_FORM_ID || 'your-form-id';
 
     try {
-      const response = await fetch(`https://api.formspark.io/${formId}`, {
+      const response = await fetch(`https://submit-form.com/${formId}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
