@@ -157,6 +157,19 @@ const LeadForm = ({ onSubmit, buttonText, isPopup = false }: { onSubmit: () => v
 export default function App() {
   const [showPopup, setShowPopup] = useState(false);
   const [showStickyBar] = useState(true);
+  const [showExitPopup, setShowExitPopup] = useState(false);
+  const [hasShownExitPopup, setHasShownExitPopup] = useState(false);
+
+  useEffect(() => {
+    const handleMouseOut = (e: MouseEvent) => {
+      if (e.clientY <= 5 && !hasShownExitPopup) {
+        setShowExitPopup(true);
+        setHasShownExitPopup(true);
+      }
+    };
+    document.addEventListener("mouseout", handleMouseOut);
+    return () => document.removeEventListener("mouseout", handleMouseOut);
+  }, [hasShownExitPopup]);
 
   const scrollToForm = () => {
     document.getElementById('hero-form')?.scrollIntoView({ behavior: 'smooth' });
@@ -291,6 +304,15 @@ export default function App() {
             <p>And that human being? Can say no. Can ghost you. Can ignore you. Can make you feel like a beggar.</p>
             <p>That is the human factor. And it is the reason most people who buy those courses never earn a naira from them.</p>
             <p className="text-3xl font-display font-black text-gold mt-10 tracking-widest border-b border-gold/20 inline-block pb-2">WE REMOVED IT.</p>
+
+            <motion.div variants={fadeItem} className="mt-16 text-center">
+              <button onClick={scrollToForm} className="relative overflow-hidden w-full sm:w-auto px-8 sm:px-16 bg-linear-to-r from-gold via-yellow-200 to-gold bg-[length:200%_auto] animate-[gradient-x_3s_linear_infinite] text-[#111] font-black font-display text-lg py-5 rounded-2xl flex items-center justify-center gap-2 shadow-[0_0_40px_rgba(212,175,55,0.3)] group uppercase tracking-widest transition-transform hover:scale-[1.03] active:scale-95 border border-yellow-200/50 mx-auto">
+                <span className="relative z-10 flex items-center gap-2">
+                  REMOVE THE HUMAN FACTOR <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" />
+                </span>
+                <div className="absolute inset-0 w-1/2 h-full bg-linear-to-r from-transparent via-white/40 to-transparent -skew-x-12 animate-[shine_2s_infinite]" />
+              </button>
+            </motion.div>
           </motion.div>
         </motion.div>
       </section>
@@ -416,6 +438,14 @@ export default function App() {
 
             <p className="text-white/40 text-sm max-w-xl mx-auto italic mb-10 font-light">— Verified from his Amazon dashboard —<br /><br />Not from clients. Not from anyone saying yes to him. From Amazon’s 300 million buyers doing what they do every day — shopping.</p>
             <p className="text-white font-bold tracking-[0.2em] text-xs md:text-sm uppercase border-b-2 border-gold/50 pb-2 inline-block">That is the KDP system. That is what we’re teaching.</p>
+            <div className="mt-12 text-center">
+              <button onClick={scrollToForm} className="relative overflow-hidden w-full sm:w-auto px-8 sm:px-14 bg-linear-to-r from-gold via-yellow-200 to-gold bg-[length:200%_auto] animate-[gradient-x_3s_linear_infinite] text-[#111] font-black font-display text-lg py-5 rounded-2xl flex items-center justify-center gap-2 shadow-[0_0_40px_rgba(212,175,55,0.3)] group uppercase tracking-widest transition-transform hover:scale-[1.03] active:scale-95 border border-yellow-200/50 mx-auto">
+                <span className="relative z-10 flex items-center gap-2">
+                  GIVE ME THE SYSTEM <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" />
+                </span>
+                <div className="absolute inset-0 w-1/2 h-full bg-linear-to-r from-transparent via-white/40 to-transparent -skew-x-12 animate-[shine_2s_infinite]" />
+              </button>
+            </div>
           </motion.div>
         </motion.div>
       </section>
@@ -456,6 +486,13 @@ export default function App() {
           <motion.div variants={fadeItem} className="mt-20 text-center max-w-3xl mx-auto bg-linear-to-br from-gold/10 to-transparent border border-gold/20 p-10 rounded-3xl backdrop-blur-xl shadow-[0_20px_50px_rgba(212,175,55,0.05)]">
             <p className="text-sm font-black text-gold/80 uppercase tracking-widest mb-4">Bottom line:</p>
             <p className="text-gray-300 text-lg sm:text-2xl font-light leading-relaxed">This is not a course you buy and forget.<br /><strong className="text-white font-display font-black mt-2 inline-block tracking-tighter">THIS IS A SYSTEM YOU WORK — AND ONE PART OF IT WORKS EVEN WHEN YOU DON’T.</strong></p>
+            <div className="mt-10">
+              <button onClick={scrollToForm} className="relative overflow-hidden w-full sm:w-auto px-8 sm:px-12 bg-white text-[#111] font-black font-display text-lg py-4 rounded-xl flex items-center justify-center gap-2 shadow-xl hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] group uppercase tracking-widest transition-all duration-300 hover:scale-[1.03] active:scale-95 border border-white mx-auto">
+                <span className="relative z-10 flex items-center gap-2">
+                  I’M READY TO WORK IT <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-2" />
+                </span>
+              </button>
+            </div>
           </motion.div>
         </motion.div>
       </section>
@@ -530,7 +567,7 @@ export default function App() {
         </div>
       </footer>
 
-      {/* POPUP MODAL */}
+      {/* POPUP MODAL (SUCCESS) */}
       <AnimatePresence>
         {showPopup && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-2xl">
@@ -552,6 +589,21 @@ export default function App() {
               <button onClick={() => setShowPopup(false)} className="w-full bg-linear-to-r from-gold to-yellow-400 text-dark font-black font-display text-lg py-5 rounded-xl hover:scale-[1.03] active:scale-95 transition-all duration-300 uppercase tracking-widest shadow-[0_10px_30px_rgba(212,175,55,0.4)]">
                 GOT IT — CHECKING NOW <ArrowRight className="inline w-5 h-5 -mt-1 ml-1" />
               </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* EXIT INTENT POPUP */}
+      <AnimatePresence>
+        {showExitPopup && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/90 backdrop-blur-3xl">
+            <motion.div initial={{ scale: 0.9, y: 30 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 30 }} className="bg-[#050505] border border-red-500/30 rounded-[2rem] p-8 sm:p-10 max-w-lg w-full text-center shadow-[0_30px_100px_rgba(239,68,68,0.2)] relative overflow-hidden">
+               <div className="absolute top-0 left-0 w-full h-2 bg-linear-to-r from-red-600 to-red-400" />
+               <button onClick={() => setShowExitPopup(false)} className="absolute top-4 right-4 text-white/40 hover:text-white p-2 text-xl z-20 transition-colors">✕</button>
+               <h3 className="text-3xl sm:text-4xl font-display font-black text-white mb-4 tracking-tighter uppercase leading-none mt-2"><span className="text-red-500">Wait!</span> Don’t Leave Empty Handed.</h3>
+               <p className="text-gray-300 text-base sm:text-lg leading-relaxed mb-8 font-light mt-6">Before you go, remember that the ₦15,000 price locks permanently on <strong className="text-white font-bold">April 21</strong>. Enter your details below so we can freeze your spot before the price doubles forever.</p>
+               <LeadForm onSubmit={() => { setShowExitPopup(false); setShowPopup(true); }} buttonText="FREEZE MY ₦15,000 SPOT NOW" isPopup={true} />
             </motion.div>
           </motion.div>
         )}
